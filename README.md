@@ -1,4 +1,4 @@
-# Social_Media_Post
+# Social_Media_Post what you need
 Flask==3.0.3
 Flask-Cors==5.0.0
 SQLAlchemy==2.0.32
