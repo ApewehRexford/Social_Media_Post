@@ -1,47 +1,71 @@
-.container {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1rem;
+.postList {
+  display: grid;
+  gap: 20px;
+  padding: 10px;
 }
 
 .postCard {
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  padding: 1rem;
-  background-color: #f9f9f9;
+  background: #e0e0e0;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 
+    8px 8px 16px #bebebe,
+    -8px -8px 16px #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.title {
-  font-size: 1.2rem;
-  font-weight: bold;
-  margin-bottom: 0.5rem;
+.postCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    4px 4px 12px #bebebe,
+    -4px -4px 12px #ffffff;
 }
 
-.content {
+.postContent h3 {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.postContent p {
   font-size: 1rem;
-  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: #555;
 }
 
-.buttonGroup {
+.actions {
+  margin-top: 16px;
   display: flex;
-  gap: 0.5rem;
+  gap: 12px;
 }
 
-.button {
-  padding: 0.4rem 0.8rem;
+.editBtn,
+.deleteBtn {
+  padding: 10px 18px;
   border: none;
-  border-radius: 3px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  background: #e0e0e0;
+  box-shadow:
+    4px 4px 8px #bebebe,
+    -4px -4px 8px #ffffff;
+  transition: all 0.2s ease;
+  color: #333;
   cursor: pointer;
-  font-size: 0.9rem;
 }
 
-.edit {
-  background-color: #4caf50;
-  color: white;
+.editBtn:hover,
+.deleteBtn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    2px 2px 4px #bebebe,
+    -2px -2px 4px #ffffff;
 }
 
-.delete {
-  background-color: #f44336;
-  color: white;
+.editBtn:active,
+.deleteBtn:active {
+  box-shadow: inset 2px 2px 4px #bebebe,
+              inset -2px -2px 4px #ffffff;
 }

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import styles from './PostForm.module.css';
 
 function PostForm({ onAdd, onUpdate, editingPost }) {
   const [title, setTitle] = useState('');
@@ -46,21 +47,25 @@ function PostForm({ onAdd, onUpdate, editingPost }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className={styles.form}>
       <input
         type="text"
         placeholder="Post title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         required
+        className={styles.input}
       />
       <textarea
         placeholder="Post content"
         value={content}
         onChange={(e) => setContent(e.target.value)}
         required
-      ></textarea>
-      <button type="submit">{editingPost ? 'Update' : 'Create'} Post</button>
+        className={styles.textarea}
+      />
+      <button type="submit" className={styles.button}>
+        {editingPost ? 'Update' : 'Create'} Post
+      </button>
     </form>
   );
 }

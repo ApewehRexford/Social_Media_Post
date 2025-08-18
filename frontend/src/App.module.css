@@ -1,35 +1,169 @@
 .app {
+  font-family: Arial, sans-serif;
+  padding: 20px;
   min-height: 100vh;
-  background-color: #f5f5f7;
-  padding: 2rem;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .header {
   text-align: center;
-  font-size: 2rem;
+  font-size: 2.5rem;
   font-weight: 600;
-  color: #1d1d1f;
-  margin-bottom: 2rem;
+  margin-bottom: 30px;
+  padding: 20px 40px;
+  border-radius: 20px;
+  background: #e0e0e0;
+  box-shadow: 10px 10px 30px #bebebe, -10px -10px 30px #ffffff;
+  color: #333;
+  font-family: 'San Francisco', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-.toggleContainer {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 1rem;
+.light {
+  background-color: #f0f0f0;
+  color: #222;
 }
 
-.toggle {
-  background: #fff;
-  border-radius: 999px;
-  padding: 0.3rem 1rem;
-  font-size: 0.9rem;
-  border: 1px solid #ccc;
+.dark {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+.themeToggle {
+  padding: 8px 12px;
+  margin-bottom: 20px;
   cursor: pointer;
-  color: #111;
-  transition: background 0.3s ease;
+  border: none;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: white;
+  transition: background-color 0.3s;
 }
 
-.toggle:hover {
-  background: #eaeaea;
+.themeToggle:hover {
+  background-color: #0056b3;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.formSection,
+.listSection {
+  background-color: inherit;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.post {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.light .post {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+.dark .post {
+  background-color: rgba(30, 30, 30, 0.85);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.post h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.post p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button {
+  margin-right: 12px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.light button {
+  background-color: #f1f1f1;
+  color: #222;
+}
+
+.dark button {
+  background-color: #2a2a2a;
+  color: #eee;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+@keyframes fadeFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header {
+  /* Keep all existing styles */
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  padding: 20px 40px;
+  border-radius: 20px;
+  background: #e0e0e0;
+  box-shadow: 10px 10px 30px #bebebe, -10px -10px 30px #ffffff;
+  color: #333;
+  font-family: 'San Francisco', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Animation */
+  animation: fadeFloat 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scrollFade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scrollFade.visible {
+  animation: fadeInUp 0.6s ease-out forwards;
 }
