@@ -36,9 +36,10 @@ The app allows users to create, view, edit, and delete posts, serving as a minim
 
 ### 1️⃣ Clone the repository
 ```bash
-git clone https://github.com/yourusername/Social_Media_Post.git
+clone this repository
 cd Social_Media_Post
 
+#in the backend folder
 cd backend
 # Create and activate a virtual environment
 python -m venv venv
@@ -51,6 +52,7 @@ pip install -r requirements.txt
 # Run the backend server
 flask run
 
+##in the frontend folder
 cd frontend
 
 # Install dependencies
